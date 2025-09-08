@@ -1,0 +1,54 @@
+<div> 
+  {% if user.is_authenticated %}
+  <p>Welcome , {{user.username}}</p>
+  <a href="{%  url 'logout' %}">Logout</a>  
+  {% else %}
+  <div>
+      <a href="{%  url 'login' %}">Logoin</a>
+      <a href="{%  url 'signup' %}">Signup</a>
+  </div>
+  {% endif %}
+</div>
+
+
+
+<!-- List shows -->
+<h2>Task List</h2>
+<a href="?status=completed">Show complted</a>
+<a href="?status=pending">Pending</a>
+<a href="{% url 'task_list'%}">show all</a>
+
+<form method="get">
+  <input type="text" name="q" value="{{ request.GET.q }}">
+  <button type="submit">Search</button>
+</form> 
+
+
+{% if tasks %}
+<ul>
+  {% for task in tasks %}
+    <li>{{ task.title }} - {% if task.complted %} ✅ {% else %} ❌ {% endif %} 
+        <a href="{% url 'task_update' task.id %}">✏️</a>
+        <a href="{% url 'task_delete' task.id %}">🗑️</a>
+    </li>
+</ul>
+{% endfor %}
+{% else %}
+    <p>no tasks listed</p>
+{% endif %}
+
+<a href="{% url 'task_create' %}">Create new task</a>
+
+
+
+
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+  
+
+

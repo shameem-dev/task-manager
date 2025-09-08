@@ -1,0 +1,17 @@
+<h1>Delte task:"{{ task.title }}"?</h1>
+<p>this is can not be undone</p>
+
+<form method="post">
+     {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{%  url 'task_list' %}">Cancel</a>
+</form>
+
+
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
